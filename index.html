@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head><script>(function(){
+<html lang="en" data-theme="light"><head><script>(function(){
 function slug(s){
   try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
   catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
@@ -101,11 +101,12 @@ document.addEventListener('click',function(event){
   <title>JEE 2027 Sprint OS</title>
   <meta name="application-name" content="Sprint OS">
   <meta name="description" content="JEE 2027 24-Day Night-Owl Sprint OS — Focus Dial, 180m NTA Pacer, 20-Chapter Tracker &amp; Live IST Clock">
-  <meta name="theme-color" content="#0E141D" id="themeColorMeta">
+  <meta name="theme-color" content="#E9EFF5" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sprint OS">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='42%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%231A2B40'/%3E%3Cstop offset='100%25' stop-color='%230B111A'/%3E%3C/radialGradient%3E%3ClinearGradient id='aq' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322D3EE'/%3E%3Cstop offset='100%25' stop-color='%2300B5C2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%231E2E42' stroke-width='28'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='url(%23aq)' stroke-width='28' stroke-linecap='round' stroke-dasharray='772 260' transform='rotate(-90 256 256)'/%3E%3Ctext x='256' y='284' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='134' font-weight='800' fill='%23EAF4FF'%3E27%3C/text%3E%3Ccircle cx='352' cy='158' r='16' fill='%2322D3EE'/%3E%3C/svg%3E">
   <style>
     /* ==========================================================================
@@ -2326,7 +2327,7 @@ document.addEventListener('click',function(event){
   <!-- ========================================================================
        TOUCH-SENSITIVE ICE-CRACK CANVAS (z-index: 125, pointer-events: none)
        ======================================================================== -->
-  <canvas id="frostCanvas" aria-hidden="true" width="784" height="1566"></canvas>
+  <canvas id="frostCanvas" aria-hidden="true" width="784" height="1158"></canvas>
 
   <!-- ========================================================================
        3.2s 3D ICE-CRYSTAL BOOT SPLASH (#bootSplash)
@@ -2399,8 +2400,8 @@ document.addEventListener('click',function(event){
         <div class="dday-grid" id="ddayGrid">
           <div class="dday-cell"><div class="dday-num" id="ddDays">21</div><div class="dday-unit">Days</div></div>
           <div class="dday-cell"><div class="dday-num" id="ddHours">17</div><div class="dday-unit">Hrs</div></div>
-          <div class="dday-cell"><div class="dday-num" id="ddMins">59</div><div class="dday-unit">Min</div></div>
-          <div class="dday-cell"><div class="dday-num" id="ddSecs">31</div><div class="dday-unit">Sec</div></div>
+          <div class="dday-cell"><div class="dday-num" id="ddMins">43</div><div class="dday-unit">Min</div></div>
+          <div class="dday-cell"><div class="dday-num" id="ddSecs">22</div><div class="dday-unit">Sec</div></div>
         </div>
         <div class="target-chips">
           <div class="target-chip">
@@ -2453,7 +2454,7 @@ document.addEventListener('click',function(event){
           </button>
           <button class="drawer-btn" id="sidebarThemeBtn">
             <span>Night-Owl Dark Mode</span>
-            <span class="switch-pill on" id="sidebarThemeSwitch"></span>
+            <span class="switch-pill" id="sidebarThemeSwitch"></span>
           </button>
           <button class="drawer-btn" id="touchFxToggleBtn">
             <span id="touchFxLabel">Ice-Crack Touch FX: ON</span>
@@ -2512,10 +2513,10 @@ document.addEventListener('click',function(event){
 
       <div class="topbar-right">
         <button class="neu-icon-btn" id="topThemeBtn" aria-label="Toggle Theme">
-          <svg id="themeIconSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+          <svg id="themeIconSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
         </button>
         <div class="ist-pill" id="liveIstClock" title="IST Night-Owl Rollover: 1:00 PM – 6:59 AM">
-          <span id="istTimeText">03:00 PM</span>
+          <span id="istTimeText">03:16 PM</span>
           <span class="ist-tag">IST</span>
         </div>
       </div>
@@ -2900,7 +2901,7 @@ document.addEventListener('click',function(event){
 
         <div class="clock-big-banner">
           <div>
-            <div class="clock-big-time" id="proClockBigTime">03:00:28 PM</div>
+            <div class="clock-big-time" id="proClockBigTime">03:16:37 PM</div>
             <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);" id="proClockSlotDesc">3:00 PM — Hourly Alarm (#4/16)</div>
           </div>
           <span class="now-badge">LIVE IST</span>
@@ -3107,11 +3108,9 @@ document.addEventListener('click',function(event){
       function setupPwaManifestAndIcons() {
         try {
           var icon192 = drawSprintIconDataUrl(192, false);
-          var icon512 = drawSprintIconDataUrl(512, false);
-          var icon512Mask = drawSprintIconDataUrl(512, true);
-          if (!icon192 || !icon512) return;
+          if (!icon192) return;
 
-          // Inject PNG favicon + Apple Touch Icon
+          // Inject PNG favicon + Apple Touch Icon (hosted ./manifest.webmanifest handles Android WebAPK install)
           var pngFav = document.createElement("link");
           pngFav.rel = "icon";
           pngFav.type = "image/png";
@@ -3126,40 +3125,6 @@ document.addEventListener('click',function(event){
           appleIcon.href = icon192;
           appleIcon.setAttribute("data-dynamic-pwa", "1");
           document.head.appendChild(appleIcon);
-
-          // Build valid Web App Manifest with absolute HTTPS start_url & scope
-          var isHttp = location.protocol === "https:" || location.protocol === "http:";
-          var basePath = location.pathname.endsWith("/")
-            ? location.pathname
-            : location.pathname.replace(/[^/]*$/, "");
-          var startUrl = isHttp ? (location.origin + basePath) : "./";
-
-          var manifestObj = {
-            id: startUrl,
-            name: "JEE 2027 Sprint OS",
-            short_name: "Sprint OS",
-            description: "24-Day JEE 2027 Night-Owl Execution OS",
-            start_url: startUrl,
-            scope: startUrl,
-            display: "standalone",
-            orientation: "portrait",
-            background_color: "#0E141D",
-            theme_color: "#0E141D",
-            icons: [
-              { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-              { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" },
-              { src: icon512Mask || icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-            ]
-          };
-
-          var jsonStr = JSON.stringify(manifestObj);
-          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-          var manifestLink = document.createElement("link");
-          manifestLink.rel = "manifest";
-          manifestLink.id = "pwaManifestLink";
-          manifestLink.href = "data:application/manifest+json;base64," + b64;
-          manifestLink.setAttribute("data-dynamic-pwa", "1");
-          document.head.appendChild(manifestLink);
         } catch (e) {
           // Non-fatal: app remains fully functional
         }

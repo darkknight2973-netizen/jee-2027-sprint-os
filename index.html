@@ -99,6 +99,14 @@ document.addEventListener('click',function(event){
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>JEE 2027 Sprint OS</title>
+  <meta name="application-name" content="Sprint OS">
+  <meta name="description" content="JEE 2027 24-Day Night-Owl Sprint OS — Focus Dial, 180m NTA Pacer, 20-Chapter Tracker &amp; Live IST Clock">
+  <meta name="theme-color" content="#0E141D" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sprint OS">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='42%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%231A2B40'/%3E%3Cstop offset='100%25' stop-color='%230B111A'/%3E%3C/radialGradient%3E%3ClinearGradient id='aq' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322D3EE'/%3E%3Cstop offset='100%25' stop-color='%2300B5C2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%231E2E42' stroke-width='28'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='url(%23aq)' stroke-width='28' stroke-linecap='round' stroke-dasharray='772 260' transform='rotate(-90 256 256)'/%3E%3Ctext x='256' y='284' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='134' font-weight='800' fill='%23EAF4FF'%3E27%3C/text%3E%3Ccircle cx='352' cy='158' r='16' fill='%2322D3EE'/%3E%3C/svg%3E">
   <style>
     /* ==========================================================================
        DESIGN TOKENS — SOFT ICE-WHITE & NIGHT-OWL DARK NEUMORPHISM
@@ -686,7 +694,7 @@ document.addEventListener('click',function(event){
       box-shadow: var(--neu-in-sm);
     }
 
-    /* Sculpted Circular Progress Ring (Matching 27000.jpg) */
+    /* Sculpted Circular Progress Ring */
     .dial-stage {
       display: flex;
       flex-direction: column;
@@ -980,7 +988,7 @@ document.addEventListener('click',function(event){
     }
 
     /* ==========================================================================
-       TODAY TAB — 4-BAR VERTICAL AQUA CHART (Matching 27000.jpg)
+       TODAY TAB — 4-BAR VERTICAL AQUA CHART
        ========================================================================== */
     .bar-chart-grid {
       display: grid;
@@ -1291,39 +1299,8 @@ document.addEventListener('click',function(event){
     }
 
     /* ==========================================================================
-       PLACEHOLDER TABS (Focus, Chapters, Clock & Pro)
+       SHARED BADGE PRIMITIVES
        ========================================================================== */
-    .placeholder-card {
-      text-align: center;
-      padding: 36px 22px;
-    }
-
-    .placeholder-orb {
-      width: 68px;
-      height: 68px;
-      border-radius: 22px;
-      margin: 0 auto 16px;
-      background: var(--well);
-      box-shadow: var(--neu-in);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-2);
-    }
-
-    .placeholder-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 8px;
-    }
-
-    .placeholder-desc {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      max-width: 340px;
-      margin: 0 auto 18px;
-    }
-
     .step-badge {
       display: inline-flex;
       align-items: center;
@@ -2349,7 +2326,7 @@ document.addEventListener('click',function(event){
   <!-- ========================================================================
        TOUCH-SENSITIVE ICE-CRACK CANVAS (z-index: 125, pointer-events: none)
        ======================================================================== -->
-  <canvas id="frostCanvas" aria-hidden="true" width="784" height="1158"></canvas>
+  <canvas id="frostCanvas" aria-hidden="true" width="784" height="1566"></canvas>
 
   <!-- ========================================================================
        3.2s 3D ICE-CRYSTAL BOOT SPLASH (#bootSplash)
@@ -2421,9 +2398,9 @@ document.addEventListener('click',function(event){
         <div class="drawer-box-title">D-Day Countdown • Jan 20, 2027</div>
         <div class="dday-grid" id="ddayGrid">
           <div class="dday-cell"><div class="dday-num" id="ddDays">21</div><div class="dday-unit">Days</div></div>
-          <div class="dday-cell"><div class="dday-num" id="ddHours">18</div><div class="dday-unit">Hrs</div></div>
-          <div class="dday-cell"><div class="dday-num" id="ddMins">50</div><div class="dday-unit">Min</div></div>
-          <div class="dday-cell"><div class="dday-num" id="ddSecs">56</div><div class="dday-unit">Sec</div></div>
+          <div class="dday-cell"><div class="dday-num" id="ddHours">17</div><div class="dday-unit">Hrs</div></div>
+          <div class="dday-cell"><div class="dday-num" id="ddMins">59</div><div class="dday-unit">Min</div></div>
+          <div class="dday-cell"><div class="dday-num" id="ddSecs">31</div><div class="dday-unit">Sec</div></div>
         </div>
         <div class="target-chips">
           <div class="target-chip">
@@ -2458,6 +2435,10 @@ document.addEventListener('click',function(event){
       <div class="drawer-box">
         <div class="drawer-box-title">Quick Actions</div>
         <div class="action-stack">
+          <button class="drawer-btn" id="installPwaBtn" style="display:none;color:var(--accent-2);">
+            <span>Install Sprint OS App</span>
+            <span>Install</span>
+          </button>
           <button class="drawer-btn" id="copyCheckinBtn">
             <span>Copy Daily Check-In</span>
             <span style="color:var(--accent-2);">Copy</span>
@@ -2534,7 +2515,7 @@ document.addEventListener('click',function(event){
           <svg id="themeIconSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
         </button>
         <div class="ist-pill" id="liveIstClock" title="IST Night-Owl Rollover: 1:00 PM – 6:59 AM">
-          <span id="istTimeText">02:09 PM</span>
+          <span id="istTimeText">03:00 PM</span>
           <span class="ist-tag">IST</span>
         </div>
       </div>
@@ -2919,13 +2900,13 @@ document.addEventListener('click',function(event){
 
         <div class="clock-big-banner">
           <div>
-            <div class="clock-big-time" id="proClockBigTime">02:09:03 PM</div>
-            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);" id="proClockSlotDesc">2:00 PM — Hourly Alarm (#3/16)</div>
+            <div class="clock-big-time" id="proClockBigTime">03:00:28 PM</div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);" id="proClockSlotDesc">3:00 PM — Hourly Alarm (#4/16)</div>
           </div>
           <span class="now-badge">LIVE IST</span>
         </div>
 
-        <div class="schedule-list" id="nightOwlScheduleList"><div class="slot-row"><span class="slot-time">12:30 PM</span><span class="slot-label">Wake-Up (#1/16)</span></div><div class="slot-row"><span class="slot-time">1:00 PM</span><span class="slot-label">AI #1 (Block 1)</span></div><div class="slot-row is-now"><span class="slot-time">2:00 PM</span><span class="slot-label">Hourly Alarm (#3/16)</span><span class="now-badge">NOW</span></div><div class="slot-row"><span class="slot-time">3:00 PM</span><span class="slot-label">Hourly Alarm (#4/16)</span></div><div class="slot-row"><span class="slot-time">4:00 PM</span><span class="slot-label">Hourly Alarm (#5/16)</span></div><div class="slot-row"><span class="slot-time">5:00 PM</span><span class="slot-label">Hourly Alarm (#6/16)</span></div><div class="slot-row"><span class="slot-time">6:00 PM</span><span class="slot-label">Hourly Alarm (#7/16)</span></div><div class="slot-row"><span class="slot-time">7:00 PM</span><span class="slot-label">AI #2 (Block 2)</span></div><div class="slot-row"><span class="slot-time">8:00 PM</span><span class="slot-label">Hourly Alarm (#9/16)</span></div><div class="slot-row"><span class="slot-time">9:00 PM</span><span class="slot-label">Hourly Alarm (#10/16)</span></div><div class="slot-row"><span class="slot-time">10:00 PM</span><span class="slot-label">Hourly Alarm (#11/16)</span></div><div class="slot-row"><span class="slot-time">11:00 PM</span><span class="slot-label">Hourly Alarm (#12/16)</span></div><div class="slot-row"><span class="slot-time">12:00 AM</span><span class="slot-label">Hourly Alarm (Rollover #13/16)</span></div><div class="slot-row"><span class="slot-time">1:00 AM</span><span class="slot-label">AI #3 (Block 3)</span></div><div class="slot-row"><span class="slot-time">2:00 AM</span><span class="slot-label">Hourly Alarm (#15a/16)</span></div><div class="slot-row"><span class="slot-time">3:00 AM</span><span class="slot-label">Hourly Alarm (#15b/16)</span></div><div class="slot-row"><span class="slot-time">4:00 AM</span><span class="slot-label">Hourly Alarm (#15c/16)</span></div><div class="slot-row"><span class="slot-time">5:00 AM</span><span class="slot-label">Hourly Alarm (#15d/16)</span></div><div class="slot-row"><span class="slot-time">6:00 AM</span><span class="slot-label">AI #4 (Night-End Lock)</span></div><div class="slot-row"><span class="slot-time">6:30 AM</span><span class="slot-label">Sleep Lock (#16/16)</span></div><div class="slot-row"><span class="slot-time">6:30 AM–12:30 PM</span><span class="slot-label">Silent Sleep</span></div></div>
+        <div class="schedule-list" id="nightOwlScheduleList"><div class="slot-row"><span class="slot-time">12:30 PM</span><span class="slot-label">Wake-Up (#1/16)</span></div><div class="slot-row"><span class="slot-time">1:00 PM</span><span class="slot-label">AI #1 (Block 1)</span></div><div class="slot-row"><span class="slot-time">2:00 PM</span><span class="slot-label">Hourly Alarm (#3/16)</span></div><div class="slot-row is-now"><span class="slot-time">3:00 PM</span><span class="slot-label">Hourly Alarm (#4/16)</span><span class="now-badge">NOW</span></div><div class="slot-row"><span class="slot-time">4:00 PM</span><span class="slot-label">Hourly Alarm (#5/16)</span></div><div class="slot-row"><span class="slot-time">5:00 PM</span><span class="slot-label">Hourly Alarm (#6/16)</span></div><div class="slot-row"><span class="slot-time">6:00 PM</span><span class="slot-label">Hourly Alarm (#7/16)</span></div><div class="slot-row"><span class="slot-time">7:00 PM</span><span class="slot-label">AI #2 (Block 2)</span></div><div class="slot-row"><span class="slot-time">8:00 PM</span><span class="slot-label">Hourly Alarm (#9/16)</span></div><div class="slot-row"><span class="slot-time">9:00 PM</span><span class="slot-label">Hourly Alarm (#10/16)</span></div><div class="slot-row"><span class="slot-time">10:00 PM</span><span class="slot-label">Hourly Alarm (#11/16)</span></div><div class="slot-row"><span class="slot-time">11:00 PM</span><span class="slot-label">Hourly Alarm (#12/16)</span></div><div class="slot-row"><span class="slot-time">12:00 AM</span><span class="slot-label">Hourly Alarm (Rollover #13/16)</span></div><div class="slot-row"><span class="slot-time">1:00 AM</span><span class="slot-label">AI #3 (Block 3)</span></div><div class="slot-row"><span class="slot-time">2:00 AM</span><span class="slot-label">Hourly Alarm (#15a/16)</span></div><div class="slot-row"><span class="slot-time">3:00 AM</span><span class="slot-label">Hourly Alarm (#15b/16)</span></div><div class="slot-row"><span class="slot-time">4:00 AM</span><span class="slot-label">Hourly Alarm (#15c/16)</span></div><div class="slot-row"><span class="slot-time">5:00 AM</span><span class="slot-label">Hourly Alarm (#15d/16)</span></div><div class="slot-row"><span class="slot-time">6:00 AM</span><span class="slot-label">AI #4 (Night-End Lock)</span></div><div class="slot-row"><span class="slot-time">6:30 AM</span><span class="slot-label">Sleep Lock (#16/16)</span></div><div class="slot-row"><span class="slot-time">6:30 AM–12:30 PM</span><span class="slot-label">Silent Sleep</span></div></div>
       </div>
 
       <!-- Compact Guardrails Card -->
@@ -3052,6 +3033,137 @@ document.addEventListener('click',function(event){
   <script>
     (function () {
       "use strict";
+
+      /* ----------------------------------------------------------------------
+         0. PWA APP ICON GENERATOR & EMBEDDED WEB APP MANIFEST
+         Generates 192x192 & 512x512 PNG icons + manifest for Android/iOS install
+         ---------------------------------------------------------------------- */
+      var deferredInstallPrompt = null;
+
+      function drawSprintIconDataUrl(size, maskable) {
+        var c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        var ctx = c.getContext("2d");
+        if (!ctx) return "";
+
+        var half = size / 2;
+        var bgGrad = ctx.createRadialGradient(half, size * 0.4, size * 0.08, half, half, size * 0.72);
+        bgGrad.addColorStop(0, "#1A2B40");
+        bgGrad.addColorStop(1, "#0B111A");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        var scale = maskable ? 0.76 : 0.88;
+        var ringR = size * 0.36 * scale;
+        var lineW = size * 0.062 * scale;
+
+        // Subtle outer ambient glow
+        var aura = ctx.createRadialGradient(half, half, ringR * 0.4, half, half, ringR * 1.4);
+        aura.addColorStop(0, "rgba(34, 211, 238, 0.22)");
+        aura.addColorStop(1, "rgba(34, 211, 238, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(half, half, ringR * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Recessed dial track
+        ctx.strokeStyle = "#1E2E42";
+        ctx.lineWidth = lineW;
+        ctx.beginPath();
+        ctx.arc(half, half, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Aqua progress arc
+        var arcGrad = ctx.createLinearGradient(half - ringR, half - ringR, half + ringR, half + ringR);
+        arcGrad.addColorStop(0, "#22D3EE");
+        arcGrad.addColorStop(1, "#00B5C2");
+        ctx.strokeStyle = arcGrad;
+        ctx.lineWidth = lineW;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(half, half, ringR, -Math.PI / 2, Math.PI * 1.05);
+        ctx.stroke();
+
+        // Center "27" emblem
+        ctx.fillStyle = "#EAF4FF";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "800 " + Math.round(size * 0.28 * scale) + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("27", half, half + size * 0.015 * scale);
+
+        // Live aqua pulse dot on ring rim
+        var dotAngle = -Math.PI / 4;
+        var dotX = half + Math.cos(dotAngle) * ringR;
+        var dotY = half + Math.sin(dotAngle) * ringR;
+        ctx.fillStyle = "#22D3EE";
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, lineW * 0.56, 0, Math.PI * 2);
+        ctx.fill();
+
+        return c.toDataURL("image/png");
+      }
+
+      function setupPwaManifestAndIcons() {
+        try {
+          var icon192 = drawSprintIconDataUrl(192, false);
+          var icon512 = drawSprintIconDataUrl(512, false);
+          var icon512Mask = drawSprintIconDataUrl(512, true);
+          if (!icon192 || !icon512) return;
+
+          // Inject PNG favicon + Apple Touch Icon
+          var pngFav = document.createElement("link");
+          pngFav.rel = "icon";
+          pngFav.type = "image/png";
+          pngFav.sizes = "192x192";
+          pngFav.href = icon192;
+          pngFav.setAttribute("data-dynamic-pwa", "1");
+          document.head.appendChild(pngFav);
+
+          var appleIcon = document.createElement("link");
+          appleIcon.rel = "apple-touch-icon";
+          appleIcon.sizes = "192x192";
+          appleIcon.href = icon192;
+          appleIcon.setAttribute("data-dynamic-pwa", "1");
+          document.head.appendChild(appleIcon);
+
+          // Build valid Web App Manifest with absolute HTTPS start_url & scope
+          var isHttp = location.protocol === "https:" || location.protocol === "http:";
+          var basePath = location.pathname.endsWith("/")
+            ? location.pathname
+            : location.pathname.replace(/[^/]*$/, "");
+          var startUrl = isHttp ? (location.origin + basePath) : "./";
+
+          var manifestObj = {
+            id: startUrl,
+            name: "JEE 2027 Sprint OS",
+            short_name: "Sprint OS",
+            description: "24-Day JEE 2027 Night-Owl Execution OS",
+            start_url: startUrl,
+            scope: startUrl,
+            display: "standalone",
+            orientation: "portrait",
+            background_color: "#0E141D",
+            theme_color: "#0E141D",
+            icons: [
+              { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+              { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" },
+              { src: icon512Mask || icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+            ]
+          };
+
+          var jsonStr = JSON.stringify(manifestObj);
+          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+          var manifestLink = document.createElement("link");
+          manifestLink.rel = "manifest";
+          manifestLink.id = "pwaManifestLink";
+          manifestLink.href = "data:application/manifest+json;base64," + b64;
+          manifestLink.setAttribute("data-dynamic-pwa", "1");
+          document.head.appendChild(manifestLink);
+        } catch (e) {
+          // Non-fatal: app remains fully functional
+        }
+      }
 
       /* ----------------------------------------------------------------------
          1. CONSTANTS & ALL 24 VERBATIM SPRINT DAYS
@@ -3438,6 +3550,9 @@ document.addEventListener('click',function(event){
         document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
         state.theme = isDark ? "dark" : "light";
         saveState();
+
+        var metaTheme = document.getElementById("themeColorMeta");
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0E141D" : "#E9EFF5");
 
         var sw = document.getElementById("sidebarThemeSwitch");
         if (sw) sw.classList.toggle("on", isDark);
@@ -4373,6 +4488,32 @@ document.addEventListener('click',function(event){
          15. EVENT BINDINGS
          ---------------------------------------------------------------------- */
       function bindEvents() {
+        // Native PWA Install Prompt Capture
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          var btn = document.getElementById("installPwaBtn");
+          if (btn) btn.style.display = "flex";
+        });
+
+        window.addEventListener("appinstalled", function () {
+          deferredInstallPrompt = null;
+          var btn = document.getElementById("installPwaBtn");
+          if (btn) btn.style.display = "none";
+          showToast("Sprint OS installed!");
+        });
+
+        on("installPwaBtn", "click", function () {
+          if (!deferredInstallPrompt) return;
+          closeSidebar();
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(function () {
+            deferredInstallPrompt = null;
+            var btn = document.getElementById("installPwaBtn");
+            if (btn) btn.style.display = "none";
+          }).catch(function () {});
+        });
+
         // Boot Splash Tap-to-Enter
         on("bootSplash", "click", dismissSplash);
         on("bootSplash", "keydown", function (e) {
@@ -4769,6 +4910,9 @@ document.addEventListener('click',function(event){
               sp.classList.remove("splash-hide");
               sp.removeAttribute("aria-hidden");
             }
+            clone.querySelectorAll("[data-dynamic-pwa]").forEach(function (el) {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            });
             clone.querySelectorAll(".modal-backdrop.open, .sidebar-drawer.open, .drawer-backdrop.open").forEach(function (el) {
               el.classList.remove("open");
             });
@@ -4873,6 +5017,7 @@ document.addEventListener('click',function(event){
          ---------------------------------------------------------------------- */
       function initApp() {
         try {
+          setupPwaManifestAndIcons();
           resizeFrostCanvas();
           populateDaySelect();
           applyTheme(state.theme);
